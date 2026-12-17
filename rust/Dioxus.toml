@@ -24,6 +24,12 @@ category = "Education"
 package_name = "app.marginalia.study"
 min_sdk_version = 24
 target_sdk_version = 35
+# CI-generated self-signed dev keystore (rust/release.keystore, created by the
+# workflow with keytool). Replace with your own keystore before publishing.
+jks_file = "release.keystore"
+jks_password = "marginalia-dev"
+key_alias = "marginalia"
+key_password = "marginalia-dev"
 
 [bundle.ios]
 bundle_identifier = "app.marginalia.study"

@@ -36,11 +36,8 @@ jobs:
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null
-          if [ ! -d "$ANDROID_HOME/ndk" ] || [ -z "$(ls -A "$ANDROID_HOME/ndk" 2>/dev/null)" ]; then
-            "$SDKMANAGER" "ndk;28.0.13004108"
-          fi
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
-          NDK_DIR=$(ls -d "$ANDROID_HOME/ndk/"* | sort -V | tail -n 1)
+          "$SDKMANAGER" "ndk;28.0.13004108" "platforms;android-35" "build-tools;35.0.0"
+          NDK_DIR="$ANDROID_HOME/ndk/28.0.13004108"
           echo "Using NDK: $NDK_DIR"
           echo "ANDROID_NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
           echo "NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
@@ -110,6 +107,20 @@ jobs:
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "===== dx-env.log ====="
+            cat /tmp/dx-env.log 2>/dev/null
+            echo
+            echo "===== dx-bundle.log ====="
+            cat /tmp/dx-bundle.log 2>/dev/null
+          } > /tmp/combined.log
+          CONTENT=$(base64 -w0 /tmp/combined.log)
+          gh api -X PUT "repos/${{ github.repository }}/contents/build-logs/dx-bundle.log" \
+            -f message="ci: dx bundle failure log [skip ci]" \
+            -f branch="${{ github.ref_name }}" \
+            -f content="$CONTENT"
+ ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
             echo "===== dx-env.log ====="

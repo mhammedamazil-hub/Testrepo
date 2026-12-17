@@ -11,3 +11,6 @@ target/
 # OS/editor noise
 .DS_Store
 *.log
+
+# CI-generated signing keystore
+rust/release.keystore
