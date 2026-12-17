@@ -108,6 +108,8 @@ jobs:
 
       - name: Save build logs via GitHub contents API (only on failure)
         if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
             echo "===== dx-env.log ====="
