@@ -2,14 +2,15 @@ name: Build Android APK (arm64)
 
 # Fast, Android-only build: produces a downloadable .apk for arm64 devices
 # such as the Samsung Galaxy Tab S9 (aarch64). Runs on every push and can
-# be triggered manually from the Actions tab.
+# be triggered manually from the Actions tab. The APK is uploaded both as a
+# workflow artifact and as an asset on the "apk-latest" release.
 
 on:
   push:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   CARGO_TERM_COLOR: always
@@ -27,8 +28,22 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Set up Android SDK (runner-preinstalled) + NDK
+        run: |
+          # GitHub ubuntu runners ship the Android SDK preinstalled.
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null
+          if [ ! -d "$ANDROID_HOME/ndk" ] || [ -z "$(ls -A "$ANDROID_HOME/ndk" 2>/dev/null)" ]; then
+            "$SDKMANAGER" "ndk;28.0.13004108"
+          fi
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          NDK_DIR=$(ls -d "$ANDROID_HOME/ndk/"* | sort -V | tail -n 1)
+          echo "Using NDK: $NDK_DIR"
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
 
       - name: Set up Rust (aarch64-linux-android target)
         uses: dtolnay/rust-toolchain@stable
@@ -38,12 +53,6 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: rust
-
-      - name: Install Android NDK + platform
-        run: |
-          sdkmanager "ndk;28.0.13004108" "platforms;android-35" "build-tools;35.0.0"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.0.13004108" >> "$GITHUB_ENV"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/28.0.13004108" >> "$GITHUB_ENV"
 
       - name: Install Dioxus CLI (dx)
         run: curl -fsSL https://dioxus.dev/install.sh | bash
@@ -60,7 +69,7 @@ jobs:
           echo "Built: $APK"
           mkdir -p dist
           cp "$APK" dist/marginalia-arm64.apk
-          echo "APK_PATH=dist/marginalia-arm64.apk" >> "$GITHUB_ENV"
+          ls -la dist/
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -71,3 +80,12 @@ jobs:
             rust/target/dx/**/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Attach APK to release (apk-latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          files: dist/marginalia-arm64.apk
+          name: Marginalia Android APK (arm64)
+          body: "Unsigned arm64-v8a debug/release APK built from rust/ (Dioxus). Install on Galaxy Tab S9 via: enable 'Install unknown apps' or use adb install."
+          prerelease: true
