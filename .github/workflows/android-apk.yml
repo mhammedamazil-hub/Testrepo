@@ -4,6 +4,7 @@ name: Build Android APK (arm64)
 # such as the Samsung Galaxy Tab S9 (aarch64). Runs on every push and can
 # be triggered manually from the Actions tab. The APK is uploaded both as a
 # workflow artifact and as an asset on the "apk-latest" release.
+# On failure, the full dx log is committed to build-logs/ for debugging.
 
 on:
   push:
@@ -30,7 +31,6 @@ jobs:
 
       - name: Set up Android SDK (runner-preinstalled) + NDK
         run: |
-          # GitHub ubuntu runners ship the Android SDK preinstalled.
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
@@ -57,11 +57,27 @@ jobs:
       - name: Install Dioxus CLI (dx)
         run: curl -fsSL https://dioxus.dev/install.sh | bash
 
+      - name: Environment diagnostics
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          {
+            echo "dx version: $(dx --version 2>&1)"
+            echo "java: $(java -version 2>&1 | head -1)"
+            echo "rustc: $(rustc --version)"
+            echo "rustup targets: $(rustup target list --installed)"
+            echo "ANDROID_HOME=$ANDROID_HOME"
+            echo "NDK_HOME=$NDK_HOME"
+            echo "ndk dir: $(ls -d "$ANDROID_HOME/ndk/"* 2>/dev/null)"
+            echo "platforms: $(ls "$ANDROID_HOME/platforms" 2>/dev/null)"
+            echo "build-tools: $(ls "$ANDROID_HOME/build-tools" 2>/dev/null)"
+          } 2>&1 | tee /tmp/dx-env.log
+
       - name: Bundle Android APK (arm64, release)
         working-directory: rust
         run: |
           export PATH="$HOME/.cargo/bin:$PATH"
-          dx bundle --package marginalia-app --platform android --target aarch64-linux-android --release --package-types apk
+          dx bundle --package marginalia-app --platform android --target aarch64-linux-android --release --package-types apk 2>&1 | tee /tmp/dx-bundle.log
+          exit "${PIPESTATUS[0]}"
 
       - name: Stage APK with a stable name
         run: |
@@ -87,5 +103,17 @@ jobs:
           tag_name: apk-latest
           files: dist/marginalia-arm64.apk
           name: Marginalia Android APK (arm64)
-          body: "Unsigned arm64-v8a debug/release APK built from rust/ (Dioxus). Install on Galaxy Tab S9 via: enable 'Install unknown apps' or use adb install."
+          body: "arm64-v8a APK built from rust/ (Dioxus). For Galaxy Tab S9: enable 'Install unknown apps' for your browser/file manager, then install; or use `adb install marginalia-arm64.apk`."
           prerelease: true
+
+      - name: Commit build logs to repo (only on failure)
+        if: failure()
+        run: |
+          mkdir -p build-logs
+          cp /tmp/dx-env.log build-logs/dx-env.log 2>/dev/null || true
+          cp /tmp/dx-bundle.log build-logs/dx-bundle.log 2>/dev/null || true
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add build-logs/ || true
+          git commit -m "ci: dx bundle failure logs [skip ci]" || true
+          git push origin "HEAD:${{ github.ref_name }}" || true
