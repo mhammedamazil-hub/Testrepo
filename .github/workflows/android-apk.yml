@@ -4,7 +4,7 @@ name: Build Android APK (arm64)
 # such as the Samsung Galaxy Tab S9 (aarch64). Runs on every push and can
 # be triggered manually from the Actions tab. The APK is uploaded both as a
 # workflow artifact and as an asset on the "apk-latest" release.
-# On failure, the full dx log is committed to build-logs/ for debugging.
+# On failure, the full dx log is saved to build-logs/ via the contents API.
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK (runner-preinstalled) + NDK
+      - name: Set up Android SDK (runner-preinstalled) + NDK 28
         run: |
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
@@ -51,8 +51,16 @@ jobs:
         with:
           workspaces: rust
 
-      - name: Install Dioxus CLI (dx)
-        run: curl -fsSL https://dioxus.dev/install.sh | bash
+      - name: Install Dioxus CLI (dx 0.7.10, matching the dioxus lib in Cargo.lock)
+        run: cargo install dioxus-cli --locked --version 0.7.10
+
+      - name: Generate dev keystore for APK signing
+        working-directory: rust
+        run: |
+          keytool -genkeypair -keystore release.keystore -alias marginalia \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass marginalia-dev -keypass marginalia-dev \
+            -dname "CN=Marginalia Dev, OU=Dev, O=Marginalia, C=IN"
 
       - name: Environment diagnostics
         run: |
@@ -61,12 +69,11 @@ jobs:
             echo "dx version: $(dx --version 2>&1)"
             echo "java: $(java -version 2>&1 | head -1)"
             echo "rustc: $(rustc --version)"
-            echo "rustup targets: $(rustup target list --installed)"
+            echo "rustup targets: $(rustup target list --installed | tr '\n' ' ')"
             echo "ANDROID_HOME=$ANDROID_HOME"
             echo "NDK_HOME=$NDK_HOME"
-            echo "ndk dir: $(ls -d "$ANDROID_HOME/ndk/"* 2>/dev/null)"
-            echo "platforms: $(ls "$ANDROID_HOME/platforms" 2>/dev/null)"
-            echo "build-tools: $(ls "$ANDROID_HOME/build-tools" 2>/dev/null)"
+            echo "platforms: $(ls "$ANDROID_HOME/platforms" 2>/dev/null | tr '\n' ' ')"
+            echo "build-tools: $(ls "$ANDROID_HOME/build-tools" 2>/dev/null | tr '\n' ' ')"
           } 2>&1 | tee /tmp/dx-env.log
 
       - name: Bundle Android APK (arm64, release)
@@ -116,21 +123,7 @@ jobs:
             cat /tmp/dx-bundle.log 2>/dev/null
           } > /tmp/combined.log
           CONTENT=$(base64 -w0 /tmp/combined.log)
-          gh api -X PUT "repos/${{ github.repository }}/contents/build-logs/dx-bundle.log" \
-            -f message="ci: dx bundle failure log [skip ci]" \
-            -f branch="${{ github.ref_name }}" \
-            -f content="$CONTENT"
- ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          {
-            echo "===== dx-env.log ====="
-            cat /tmp/dx-env.log 2>/dev/null
-            echo
-            echo "===== dx-bundle.log ====="
-            cat /tmp/dx-bundle.log 2>/dev/null
-          } > /tmp/combined.log
-          CONTENT=$(base64 -w0 /tmp/combined.log)
-          gh api -X PUT "repos/${{ github.repository }}/contents/build-logs/dx-bundle.log" \
+          gh api -X PUT "repos/${{ github.repository }}/contents/build-logs/dx-bundle-run-${{ github.run_id }}.log" \
             -f message="ci: dx bundle failure log [skip ci]" \
             -f branch="${{ github.ref_name }}" \
             -f content="$CONTENT"
