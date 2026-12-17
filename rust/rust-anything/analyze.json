@@ -1,0 +1,1009 @@
+{
+  "schema": "rust-anything/analyze@1",
+  "language": "ts",
+  "summary": {
+    "packages": 1,
+    "source_files": 23,
+    "test_files": 5,
+    "ui_files": 29,
+    "loc": 8621,
+    "units": 10,
+    "ready": 3,
+    "caution": 1,
+    "blocked": 1,
+    "keep": 5,
+    "parse_errors": 0
+  },
+  "packages": [
+    {
+      "name": "nextjs-postgresql-template",
+      "dir": "",
+      "order": 1,
+      "runtime": "node",
+      "workspace_deps": [],
+      "test_files": 5,
+      "units": [
+        "public/",
+        "scripts/",
+        "src/app/",
+        "src/app/api/health/",
+        "src/components/glass/",
+        "src/components/ui/",
+        "src/components/workspace/",
+        "src/db/",
+        "src/lib/",
+        "src/lib/glass/"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "public/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "public/pdf.worker.min.mjs"
+      ],
+      "loc": 2,
+      "wave": 0,
+      "readiness": 0,
+      "status": "blocked",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node",
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 276,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 48,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "intl",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "date-parsing",
+          "severity": "high",
+          "count": 4,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "public/pdf.worker.min.mjs:25"
+          ]
+        },
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 654,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 437,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 241,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 225,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 105,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "generators",
+          "severity": "medium",
+          "count": 44,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 17,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1787,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 473,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "public/pdf.worker.min.mjs:25",
+            "public/pdf.worker.min.mjs:28"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "public/pdf.worker.min.mjs:28"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 83500.0,
+      "priority": 33,
+      "exports": 1,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "Uses dynamic code (eval, code built at runtime or computed imports).",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "scripts/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "scripts/smoke.mjs"
+      ],
+      "loc": 3,
+      "wave": 0,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "scripts/smoke.mjs:4"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 58,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "src/app/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "src/app/layout.tsx",
+        "src/app/page.tsx"
+      ],
+      "loc": 33,
+      "wave": 4,
+      "readiness": 99,
+      "status": "keep",
+      "bridge": "keep-in-js",
+      "platforms": [],
+      "risks": [],
+      "internal_deps": [
+        "src/components/workspace/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "next"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 61,
+      "exports": 2,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "UI code: keep in the original language.",
+        "1 npm dependency not in the crate table: check it by hand.",
+        "1 import uses aliases or virtual modules and was not followed."
+      ]
+    },
+    {
+      "id": "src/app/api/health/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "src/app/api/health/route.ts"
+      ],
+      "loc": 4,
+      "wave": 0,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "src/app/api/health/route.ts:8"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 58,
+      "exports": 1,
+      "bridgeable": 1,
+      "parse_errors": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "src/components/glass/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "src/components/glass/GlassProvider.tsx",
+        "src/components/glass/GlassSurface.tsx"
+      ],
+      "loc": 89,
+      "wave": 1,
+      "readiness": 97,
+      "status": "keep",
+      "bridge": "keep-in-js",
+      "platforms": [
+        "browser",
+        "ui"
+      ],
+      "risks": [
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "src/components/glass/GlassSurface.tsx:34",
+            "src/components/glass/GlassSurface.tsx:39"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "src/components/glass/GlassProvider.tsx:19"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "src/lib/",
+        "src/lib/glass/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 2,
+      "density": 0.0,
+      "priority": 66,
+      "exports": 3,
+      "bridgeable": 1,
+      "parse_errors": 0,
+      "notes": [
+        "UI code: keep in the original language."
+      ]
+    },
+    {
+      "id": "src/components/ui/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "src/components/ui/Dialog.tsx",
+        "src/components/ui/Markdown.tsx",
+        "src/components/ui/Toasts.tsx"
+      ],
+      "loc": 195,
+      "wave": 2,
+      "readiness": 71,
+      "status": "keep",
+      "bridge": "keep-in-js",
+      "platforms": [
+        "ui"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "src/components/ui/Markdown.tsx:31"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "src/components/ui/Dialog.tsx:10",
+            "src/components/ui/Dialog.tsx:78",
+            "src/components/ui/Dialog.tsx:79"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "src/components/ui/Markdown.tsx:25"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "src/components/glass/",
+        "src/lib/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "lucide-react",
+        "react-markdown",
+        "rehype-highlight",
+        "remark-gfm"
+      ],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 0.5,
+      "priority": 53,
+      "exports": 3,
+      "bridgeable": 1,
+      "parse_errors": 0,
+      "notes": [
+        "UI code: keep in the original language.",
+        "4 npm dependencies not in the crate table: check them by hand."
+      ]
+    },
+    {
+      "id": "src/components/workspace/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "src/components/workspace/AddSourceDialog.tsx",
+        "src/components/workspace/AiTeamSettings.tsx",
+        "src/components/workspace/ArtifactView.tsx",
+        "src/components/workspace/AskBar.tsx",
+        "src/components/workspace/AudioOverview.tsx",
+        "src/components/workspace/Blackboard.tsx",
+        "src/components/workspace/ChatPanel.tsx",
+        "src/components/workspace/HomeDashboard.tsx",
+        "src/components/workspace/MindMapCanvas.tsx",
+        "src/components/workspace/NoteEditor.tsx",
+        "src/components/workspace/NotebookCover.tsx",
+        "src/components/workspace/NotesPanel.tsx",
+        "src/components/workspace/SearchDialog.tsx",
+        "src/components/workspace/SettingsDialog.tsx",
+        "src/components/workspace/Sidebar.tsx",
+        "src/components/workspace/SlidesView.tsx",
+        "src/components/workspace/SourceViewer.tsx",
+        "src/components/workspace/SourcesPanel.tsx",
+        "src/components/workspace/SpaceView.tsx",
+        "src/components/workspace/StudioPanel.tsx",
+        "src/components/workspace/TopBar.tsx",
+        "src/components/workspace/Workspace.tsx"
+      ],
+      "loc": 4159,
+      "wave": 3,
+      "readiness": 0,
+      "status": "keep",
+      "bridge": "keep-in-js",
+      "platforms": [
+        "browser",
+        "ui"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 18,
+          "samples": [
+            "src/components/workspace/AiTeamSettings.tsx:62",
+            "src/components/workspace/AiTeamSettings.tsx:228",
+            "src/components/workspace/AskBar.tsx:52"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "src/components/workspace/AskBar.tsx:52",
+            "src/components/workspace/AudioOverview.tsx:253",
+            "src/components/workspace/AudioOverview.tsx:266"
+          ]
+        },
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 83,
+          "samples": [
+            "src/components/workspace/AddSourceDialog.tsx:56",
+            "src/components/workspace/AddSourceDialog.tsx:59",
+            "src/components/workspace/AddSourceDialog.tsx:75"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 32,
+          "samples": [
+            "src/components/workspace/AiTeamSettings.tsx:98",
+            "src/components/workspace/ArtifactView.tsx:18",
+            "src/components/workspace/ArtifactView.tsx:160"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 22,
+          "samples": [
+            "src/components/workspace/AiTeamSettings.tsx:175",
+            "src/components/workspace/AiTeamSettings.tsx:184",
+            "src/components/workspace/AiTeamSettings.tsx:221"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "src/components/workspace/AudioOverview.tsx:48"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "src/components/workspace/Blackboard.tsx:23"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 10,
+          "samples": [
+            "src/components/workspace/AudioOverview.tsx:254",
+            "src/components/workspace/Blackboard.tsx:98",
+            "src/components/workspace/Blackboard.tsx:282"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 9,
+          "samples": [
+            "src/components/workspace/AiTeamSettings.tsx:156",
+            "src/components/workspace/AiTeamSettings.tsx:181",
+            "src/components/workspace/AudioOverview.tsx:139"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 4,
+          "samples": [
+            "src/components/workspace/AiTeamSettings.tsx:111",
+            "src/components/workspace/Blackboard.tsx:166",
+            "src/components/workspace/SettingsDialog.tsx:144"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "src/components/glass/",
+        "src/components/ui/",
+        "src/lib/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "lucide-react",
+        "next",
+        "pptxgenjs"
+      ],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 0.6,
+      "priority": 13,
+      "exports": 28,
+      "bridgeable": 17,
+      "parse_errors": 0,
+      "notes": [
+        "UI code: keep in the original language.",
+        "3 npm dependencies not in the crate table: check them by hand."
+      ]
+    },
+    {
+      "id": "src/db/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "src/db/index.ts",
+        "src/db/schema.ts"
+      ],
+      "loc": 19,
+      "wave": 0,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "src/db/index.ts:4",
+            "src/db/index.ts:20"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "src/db/index.ts:7"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "drizzle-orm",
+        "pg"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 60,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "src/lib/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "src/lib/ai/artifacts.ts",
+        "src/lib/ai/context.ts",
+        "src/lib/ai/gemini.ts",
+        "src/lib/ai/openai-compatible.ts",
+        "src/lib/ai/registry.ts",
+        "src/lib/ai/types.ts",
+        "src/lib/db.ts",
+        "src/lib/handwriting.ts",
+        "src/lib/lab.ts",
+        "src/lib/parsers/index.ts",
+        "src/lib/sample.ts",
+        "src/lib/skills-github.ts",
+        "src/lib/store.ts",
+        "src/lib/types.ts",
+        "src/lib/useFullscreen.ts",
+        "src/lib/utils.ts"
+      ],
+      "loc": 3756,
+      "wave": 0,
+      "readiness": 0,
+      "status": "keep",
+      "bridge": "keep-in-js",
+      "platforms": [
+        "browser",
+        "ui"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 66,
+          "samples": [
+            "src/lib/ai/artifacts.ts:46",
+            "src/lib/ai/artifacts.ts:80",
+            "src/lib/ai/artifacts.ts:95"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 37,
+          "samples": [
+            "src/lib/ai/artifacts.ts:36",
+            "src/lib/ai/artifacts.ts:377",
+            "src/lib/ai/artifacts.ts:378"
+          ]
+        },
+        {
+          "risk": "intl",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "src/lib/ai/openai-compatible.ts:133",
+            "src/lib/store.ts:950",
+            "src/lib/store.ts:1045"
+          ]
+        },
+        {
+          "risk": "date-parsing",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "src/lib/store.ts:950",
+            "src/lib/store.ts:1045",
+            "src/lib/utils.ts:37"
+          ]
+        },
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 341,
+          "samples": [
+            "src/lib/ai/gemini.ts:45",
+            "src/lib/ai/gemini.ts:46",
+            "src/lib/ai/gemini.ts:51"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 75,
+          "samples": [
+            "src/lib/ai/artifacts.ts:25",
+            "src/lib/ai/artifacts.ts:373",
+            "src/lib/ai/types.ts:48"
+          ]
+        },
+        {
+          "risk": "generators",
+          "severity": "medium",
+          "count": 20,
+          "samples": [
+            "src/lib/ai/gemini.ts:121",
+            "src/lib/ai/gemini.ts:122",
+            "src/lib/ai/gemini.ts:124"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 18,
+          "samples": [
+            "src/lib/ai/artifacts.ts:121",
+            "src/lib/ai/artifacts.ts:133",
+            "src/lib/ai/artifacts.ts:346"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "src/lib/db.ts:53",
+            "src/lib/db.ts:72",
+            "src/lib/parsers/index.ts:35"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "src/lib/ai/types.ts:146",
+            "src/lib/parsers/index.ts:138",
+            "src/lib/store.ts:678"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "src/lib/parsers/index.ts:65",
+            "src/lib/utils.ts:5"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "src/lib/ai/types.ts:94",
+            "src/lib/db.ts:43"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 127,
+          "samples": [
+            "src/lib/ai/artifacts.ts:52",
+            "src/lib/ai/artifacts.ts:60",
+            "src/lib/ai/artifacts.ts:71"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 33,
+          "samples": [
+            "src/lib/db.ts:259",
+            "src/lib/handwriting.ts:146",
+            "src/lib/store.ts:333"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 14,
+          "samples": [
+            "src/lib/ai/context.ts:108",
+            "src/lib/handwriting.ts:95",
+            "src/lib/handwriting.ts:140"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 11,
+          "samples": [
+            "src/lib/ai/artifacts.ts:381",
+            "src/lib/ai/gemini.ts:49",
+            "src/lib/ai/gemini.ts:145"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "idb",
+        "pdfjs-dist",
+        "zustand"
+      ],
+      "direct_tests": 2,
+      "fan_in": 3,
+      "density": 3.0,
+      "priority": 23,
+      "exports": 67,
+      "bridgeable": 35,
+      "parse_errors": 0,
+      "notes": [
+        "UI code: keep in the original language.",
+        "3 npm dependencies not in the crate table: check them by hand.",
+        "readErrorMessage: `res` is decoded inside (JSON.parse(text), src/lib/ai/types.ts:218): generated strings may miss cases that depend on the decoded content. Record real payloads with `--inputs`.",
+        "One unit with `src/lib/ai/`, `src/lib/parsers/`: they import each other, so they are ported together.",
+        "2 test files import it directly."
+      ],
+      "merged": [
+        "src/lib/ai/",
+        "src/lib/parsers/"
+      ]
+    },
+    {
+      "id": "src/lib/glass/",
+      "package": "nextjs-postgresql-template",
+      "files": [
+        "src/lib/glass/engine.ts",
+        "src/lib/glass/shaders.ts"
+      ],
+      "loc": 361,
+      "wave": 0,
+      "readiness": 80,
+      "status": "caution",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "src/lib/glass/engine.ts:36",
+            "src/lib/glass/engine.ts:37",
+            "src/lib/glass/engine.ts:38"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "src/lib/glass/engine.ts:62",
+            "src/lib/glass/engine.ts:123"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "src/lib/glass/engine.ts:88",
+            "src/lib/glass/engine.ts:92",
+            "src/lib/glass/engine.ts:107"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 4,
+          "samples": [
+            "src/lib/glass/engine.ts:147",
+            "src/lib/glass/engine.ts:148",
+            "src/lib/glass/engine.ts:228"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 3,
+          "samples": [
+            "src/lib/glass/engine.ts:72",
+            "src/lib/glass/engine.ts:191",
+            "src/lib/glass/engine.ts:193"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 0.6,
+      "priority": 59,
+      "exports": 1,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "No export can be bridged. Class `GlassEngine` stays in TypeScript/JavaScript (public field `markDirty`). Expose the logic through a function that takes and returns plain data.",
+        "Leaf: imports no other unit."
+      ]
+    }
+  ],
+  "start_here": [
+    "src/app/api/health/"
+  ],
+  "dependencies": [
+    {
+      "name": "drizzle-orm",
+      "used_by": 1,
+      "crates": "sqlx, diesel, sea-orm",
+      "fit": "partial",
+      "note": "an ORM's dynamic queries need redesign"
+    },
+    {
+      "name": "pg",
+      "used_by": 1,
+      "crates": "tokio-postgres, sqlx",
+      "fit": "good",
+      "note": ""
+    }
+  ],
+  "scope": {
+    "mode": "published",
+    "planned_files": 52,
+    "packages": [
+      {
+        "name": "nextjs-postgresql-template",
+        "published": false,
+        "entries": [],
+        "entries_from": [],
+        "planned": "reached from a published entry"
+      }
+    ],
+    "left_out": []
+  },
+  "next": [
+    {
+      "about": "src/app/api/health/",
+      "why": "Pick 1 of 1: priority 58, readiness 100, 4 lines, status ready. Runtime wave 0. Record representative inputs and expected outputs before porting.",
+      "plan": {
+        "action": "record",
+        "runtime_wave": 0,
+        "runtime_dependencies": [],
+        "checks": []
+      }
+    }
+  ]
+}

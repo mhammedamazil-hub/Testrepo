@@ -1,0 +1,13 @@
+# Downloaded Drive zip (kept on disk, not in git)
+google_drive/
+
+# Original TypeScript source extracted from the zip (reference only)
+rust_app/
+
+# Rust build artifacts
+target/
+**/target/
+
+# OS/editor noise
+.DS_Store
+*.log

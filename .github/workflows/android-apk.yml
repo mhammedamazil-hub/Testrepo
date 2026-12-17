@@ -1,0 +1,73 @@
+name: Build Android APK (arm64)
+
+# Fast, Android-only build: produces a downloadable .apk for arm64 devices
+# such as the Samsung Galaxy Tab S9 (aarch64). Runs on every push and can
+# be triggered manually from the Actions tab.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-android-apk:
+    name: Android APK (arm64-v8a)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Rust (aarch64-linux-android target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Install Android NDK + platform
+        run: |
+          sdkmanager "ndk;28.0.13004108" "platforms;android-35" "build-tools;35.0.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.0.13004108" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/28.0.13004108" >> "$GITHUB_ENV"
+
+      - name: Install Dioxus CLI (dx)
+        run: curl -fsSL https://dioxus.dev/install.sh | bash
+
+      - name: Bundle Android APK (arm64, release)
+        working-directory: rust
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          dx bundle --package marginalia-app --platform android --target aarch64-linux-android --release --package-types apk
+
+      - name: Stage APK with a stable name
+        run: |
+          APK=$(find rust/target/dx -name "*.apk" | head -n 1)
+          echo "Built: $APK"
+          mkdir -p dist
+          cp "$APK" dist/marginalia-arm64.apk
+          echo "APK_PATH=dist/marginalia-arm64.apk" >> "$GITHUB_ENV"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: marginalia-android-apk
+          path: |
+            dist/marginalia-arm64.apk
+            rust/target/dx/**/*.apk
+          if-no-files-found: error
+          retention-days: 30

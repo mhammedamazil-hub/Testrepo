@@ -1,0 +1,23 @@
+[package]
+name = "marginalia-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cross-platform pure-Rust UI for Marginalia built on Dioxus 0.7 (Android .apk, iOS, Linux .deb, Windows .exe)."
+
+[dependencies]
+dioxus = { version = "0.7" }
+marginalia-core = { path = "../marginalia-core", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+marginalia-core = { path = "../marginalia-core", features = ["http"] }
+tokio = { version = "1.43", features = ["rt-multi-thread"] }
+
+[features]
+default = ["desktop"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]
+web = ["dioxus/web"]
