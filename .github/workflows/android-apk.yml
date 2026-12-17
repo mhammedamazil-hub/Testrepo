@@ -106,14 +106,18 @@ jobs:
           body: "arm64-v8a APK built from rust/ (Dioxus). For Galaxy Tab S9: enable 'Install unknown apps' for your browser/file manager, then install; or use `adb install marginalia-arm64.apk`."
           prerelease: true
 
-      - name: Commit build logs to repo (only on failure)
+      - name: Save build logs via GitHub contents API (only on failure)
         if: failure()
         run: |
-          mkdir -p build-logs
-          cp /tmp/dx-env.log build-logs/dx-env.log 2>/dev/null || true
-          cp /tmp/dx-bundle.log build-logs/dx-bundle.log 2>/dev/null || true
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git config user.name "github-actions[bot]"
-          git add build-logs/ || true
-          git commit -m "ci: dx bundle failure logs [skip ci]" || true
-          git push origin "HEAD:${{ github.ref_name }}" || true
+          {
+            echo "===== dx-env.log ====="
+            cat /tmp/dx-env.log 2>/dev/null
+            echo
+            echo "===== dx-bundle.log ====="
+            cat /tmp/dx-bundle.log 2>/dev/null
+          } > /tmp/combined.log
+          CONTENT=$(base64 -w0 /tmp/combined.log)
+          gh api -X PUT "repos/${{ github.repository }}/contents/build-logs/dx-bundle.log" \
+            -f message="ci: dx bundle failure log [skip ci]" \
+            -f branch="${{ github.ref_name }}" \
+            -f content="$CONTENT"
